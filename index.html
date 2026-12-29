@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theo's Jump Express</title>
-<meta name="claude:search" content="Website for Theo's Jump Express, a jumping castle hire business in George. Visitors browse ten castles, arches and slides, pick one and write a booking request. Railway theme with a red and black steam train at dusk. Also known as a bouncy castle or party hire site.">
+<meta name="claude:search" content="Website for Theo's Jump Express, a jumping castle hire business in George. Visitors browse ten castles, arches and slides, pick one and write a booking request. Railway theme with a red and black steam train at a station. Also known as a bouncy castle or party hire site.">
 <meta name="description" content="Jumping castle hire in George for birthdays, school events, family gatherings and more. See all our castles and slides and send a booking request.">
 <link rel="canonical" href="https://theosjumpingcastle.co.za/">
 <meta property="og:type" content="website">
@@ -17,8 +17,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Theo's Jump Express","description":"Jumping castle hire in George, South Africa","url":"https://theosjumpingcastle.co.za/","image":"https://theosjumpingcastle.co.za/images/share.jpg","telephone":"+27813988608","areaServed":"George, Western Cape, South Africa","sameAs":["https://www.facebook.com/thejumpexpress/"]}</script>
-<meta name="theme-color" content="#1d2b45">
-<link rel="icon" href="images/logo.webp">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="images/logo-deep.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Bevan&display=swap">
@@ -42,58 +42,88 @@ section{padding-block:clamp(56px,7vw,96px)}
 .btn[hidden]{display:none}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b98700}
 
-header{position:sticky;top:0;z-index:5;background:var(--night);color:#fff}
+header{position:fixed;inset:0 0 auto;z-index:5;color:#fff;background:linear-gradient(rgb(6 14 34/.72),rgb(6 14 34/.38) 62%,transparent);transition:background-color .25s}
+header.solid{background:rgb(8 10 16/.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 header .in{display:flex;align-items:center;gap:26px;min-height:72px}
-header img{height:58px;width:auto;margin-block:7px}
+header .in>a:first-child{flex:none}
+header img{height:104px;width:auto;margin-block:12px;transition:height .25s,margin .25s;filter:drop-shadow(0 3px 5px rgb(0 0 0/.45))}
+header.solid img{height:58px;margin-block:7px}
 nav{display:flex;gap:4px;margin-left:auto}
-nav a{display:flex;align-items:center;min-height:44px;padding-inline:12px;font:600 20px/1 "Barlow Condensed",sans-serif;text-decoration:none}
-nav a:hover{color:var(--yellow)}
+nav a{position:relative;display:flex;align-items:center;min-height:44px;padding-inline:13px;font:700 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;text-shadow:0 1px 4px rgb(0 0 0/.6)}
+nav a::after{content:"";position:absolute;inset:auto 13px 5px;height:3px;border-radius:2px;background:var(--yellow);transform:scaleX(0);transition:transform .2s}
+nav a:hover::after,nav .on::after{transform:none}
+nav .on{color:var(--yellow)}
+header .btn{white-space:nowrap;flex:none;gap:9px;border-radius:10px;font-style:italic;text-transform:uppercase}
+header .btn svg{width:25px;height:25px}
 
-.hero{position:relative;padding:0;overflow:hidden;color:#fff;background:linear-gradient(#24395f 0,#4a6b97 38%,#d99a78 68%,#f6cf9b 80%)}
-.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;min-height:min(680px,calc(100vh - 72px));padding-block:40px 60px}
-.hero p{font-size:20px;line-height:1.45;margin:18px 0 26px;max-width:32ch}
-.land{position:absolute;inset:auto 0 0;width:100%;height:42%}
-.train{position:relative;margin-right:-8%;margin-left:-14%;align-self:end}
-.train img{position:relative;width:100%}
-.train svg{position:absolute;left:-10%;bottom:86%;width:92%;overflow:visible}
-.mist{position:absolute;z-index:1;inset:auto 0 0;height:16%;background:linear-gradient(transparent,#fff6e3)}
+.yard{position:relative;overflow:hidden;background:url(images/paving.webp) 0 0/640px}
+.hero{position:relative;padding:0;color:#fff}
+.pic,.pic img,.pic canvas{position:absolute;inset:0;width:100%;height:100%}
+.pic{-webkit-mask-image:linear-gradient(#000 74%,rgb(0 0 0/.72) 84%,rgb(0 0 0/.25) 94%,transparent);mask-image:linear-gradient(#000 74%,rgb(0 0 0/.72) 84%,rgb(0 0 0/.25) 94%,transparent)}
+.pic img{object-fit:cover;object-position:100% 40%}
+.hero .in{position:relative;z-index:2;display:flex;align-items:flex-end;min-height:clamp(560px,56vw,min(960px,100vh + 40px));padding-block:0 clamp(76px,7.6vw,122px)}
+.hero .in>div{padding-left:clamp(120px,11vw,170px)}
+.hero h1{font-size:clamp(28px,2.5vw,44px);text-shadow:0 2px 3px rgb(0 0 0/.7),0 4px 26px rgb(0 0 0/.75)}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.ghost{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border:2px solid #fff;border-radius:8px;background:rgb(0 0 0/.5);color:#fff;font:700 21px/1.1 "Barlow Condensed",Impact,sans-serif;text-decoration:none;cursor:pointer}
+.ghost:hover{background:#fff;color:var(--ink)}
+.lamp{position:absolute;z-index:2;left:max(5vw,16px,50vw - 620px);bottom:clamp(60px,7vw,110px);width:auto;height:clamp(330px,33vw,520px)}
+.glow{position:absolute;z-index:1;left:max(5vw,16px,50vw - 620px);bottom:clamp(60px,7vw,110px);height:clamp(330px,33vw,520px);aspect-ratio:224/907;pointer-events:none}
+.glow::before{content:"";position:absolute;left:50%;top:22%;width:340%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(rgb(255 196 90/.6),rgb(255 170 60/.18) 38%,transparent 68%);animation:lamp 4s ease-in-out infinite alternate}
+@keyframes lamp{0%{opacity:.75}40%{opacity:1}55%{opacity:.86}100%{opacity:1}}
 
 .track{height:22px;background:linear-gradient(#4b4b50 0 4px,transparent 4px 18px,#4b4b50 18px),repeating-linear-gradient(90deg,var(--wood) 0 12px,#d8b98a 12px 30px)}
 
-.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:30px}
-.top p{margin-top:10px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:600 19px/1 "Barlow Condensed",sans-serif;cursor:pointer}
+#castles{position:relative;z-index:3;margin-top:clamp(-84px,-5vw,-40px);padding-top:0;padding-bottom:clamp(120px,12vw,170px)}
+.sign{display:flex;align-items:center;justify-content:center}
+.sign::before,.sign::after{content:"";flex:1;height:26px;background:linear-gradient(transparent 5px,#6b3a1e 5px 9px,transparent 9px 17px,#6b3a1e 17px 21px,transparent 21px),repeating-linear-gradient(90deg,#4c2812 0 6px,transparent 6px 30px)}
+.sign h2,.sign h2 span{--n:12px;clip-path:polygon(var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) calc(var(--n)*.6),100% calc(var(--n)*.6),100% calc(100% - var(--n)*.6),calc(100% - var(--n)) calc(100% - var(--n)*.6),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)*.6),0 calc(100% - var(--n)*.6),0 calc(var(--n)*.6),var(--n) calc(var(--n)*.6))}
+.sign h2{flex:none;max-width:100%;padding:5px;background:linear-gradient(#a7662c,#5f3414);text-transform:uppercase}
+.sign h2 span{display:block;padding:14px clamp(26px,4vw,52px);background:linear-gradient(#fff6e3,#f3dfbd)}
+.lead{margin:20px auto 18px;text-align:center;font-weight:500}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
+.tabs button{min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:8px;background:rgb(255 246 227/.55);color:var(--ink);font:600 19px/1 "Barlow Condensed",sans-serif;cursor:pointer}
 .tabs [aria-pressed=true]{background:var(--ink);color:#fff}
-#list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;list-style:none;margin:0;padding:0}
-#list li{display:flex;flex-direction:column}
-#list img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
-#list .zoom{display:block;width:100%;min-height:0;margin:0;border-radius:12px;overflow:hidden;cursor:zoom-in}
-#list h3{position:relative;align-self:start;margin:-22px 0 8px 12px;padding:8px 16px;border-radius:6px;background:var(--red);color:#fff}
-#list p{padding-inline:12px;font-size:16px;line-height:1.45}
-#list button{align-self:start;min-height:44px;margin:4px 0 0 12px;padding:0;border:0;background:none;color:var(--red);font:600 17px/1 Barlow,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-#list .help{justify-content:center;gap:16px;padding:26px;border-radius:12px;background:var(--yellow)}
-#list .two{grid-column:span 2}
-#list .help h3{margin:0;padding:0;background:none;color:var(--ink);font-size:32px}
-#list .help p{padding:0}
+.reel{position:relative}
+#list{--gap:26px;--show:3;display:flex;gap:26px var(--gap);list-style:none;margin:0 -10px;padding:8px 10px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:10px;scrollbar-width:none}
+#list::-webkit-scrollbar{display:none}
+#list li{position:relative;flex:0 0 calc((100% - var(--gap)*(var(--show) - 1))/var(--show));scroll-snap-align:start;display:flex;flex-direction:column}
+#list.all{display:grid;grid-template-columns:repeat(var(--show),minmax(0,1fr));overflow:visible}
+#list button{cursor:pointer}
+#list .zoom{display:block;width:100%;padding:0;border:3px solid #fffaf0;border-radius:18px;overflow:hidden;background:none;box-shadow:0 5px 12px rgb(50 25 10/.42);cursor:zoom-in}
+#list img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 62%;transition:transform .35s}
+#list .zoom:hover img{transform:scale(1.045)}
+.plate{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;margin:-30px 10px 0;pointer-events:none;filter:drop-shadow(0 4px 3px rgb(50 15 5/.45))}
+#list .plate h3{--n:9px;min-width:62%;padding:11px 26px;text-align:center;text-transform:uppercase;font-size:25px;color:#fff;background:linear-gradient(#b0141c,#850c12);clip-path:polygon(var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) 9px,100% 9px,100% calc(100% - 9px),calc(100% - var(--n)) calc(100% - 9px),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - 9px),0 calc(100% - 9px),0 9px,var(--n) 9px)}
+.price{margin:0 0 8px -14px;padding:9px 16px;border-radius:10px;border-bottom:4px solid #9c6400;background:var(--yellow);font:italic 700 26px/1 "Barlow Condensed",sans-serif;rotate:-3deg}
+#list li>p{margin:12px auto 0;text-align:center;font-size:17px;line-height:1.4;max-width:30ch}
+#list .book-it{align-self:center;min-height:44px;padding:0 8px;border:0;background:none;color:#6f0a10;font:600 18px/1 Barlow,sans-serif;text-decoration:underline;text-underline-offset:4px}
+#list .help{align-self:flex-start;justify-content:center;gap:14px;padding:26px;border-radius:18px;background:var(--yellow);box-shadow:0 5px 12px rgb(50 25 10/.42)}
+#list .help h3{font-size:32px}
+#list .help p{margin:0;text-align:left}
 #list .help a{align-self:start;background:var(--ink);color:#fff;box-shadow:none}
+.arrow{position:absolute;z-index:4;top:clamp(90px,11vw,150px);width:54px;height:54px;border:0;border-radius:50%;background:linear-gradient(#c81a23,#8d0d14);box-shadow:0 4px 8px rgb(50 15 5/.5);cursor:pointer;display:grid;place-items:center}
+.arrow svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.arrow:hover{background:#d8222b}.arrow:disabled{opacity:.4;cursor:default}.arrow[hidden]{display:none}
+#prev{left:-68px}#next{right:-68px}
+.more{display:block;margin:20px auto 0;min-height:48px;padding:6px 24px;border:2px solid var(--ink);border-radius:8px;background:rgb(255 246 227/.55);color:var(--ink);font:700 20px/1 "Barlow Condensed",sans-serif;cursor:pointer}
+.leaf{position:absolute;z-index:2;bottom:0;width:clamp(170px,23vw,350px);pointer-events:none}
+.leaf.l{left:0}.leaf.r{right:0}
 
-#view{width:min(760px,100% - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:14px;background:var(--paper);color:var(--ink);overflow:auto}
-#view::backdrop{background:rgb(18 27 45/.88)}
-#view img{width:100%;height:auto;aspect-ratio:1;max-height:66dvh;object-fit:contain;background:var(--night)}
-#view .cap{padding:18px 20px 20px;display:grid;gap:14px}
-#view h3{font-size:30px}
-#view .row{display:flex;flex-wrap:wrap;gap:10px}
-#view .plain{min-height:48px;padding:6px 18px;border:2px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:600 19px/1 "Barlow Condensed",sans-serif;cursor:pointer}
-#view .plain:last-child{margin-left:auto}
-
-.ready .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,6vw,90px)}
-.ready h2+p{margin-top:14px}
-.ready dl{margin:0}
-.ready dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding-block:16px;border-top:2px solid #e3cfa6}
-.ready dl div:last-child{border-bottom:2px solid #e3cfa6}
-.ready dt{font:700 24px/1.2 "Barlow Condensed",sans-serif;color:var(--red)}
-.ready dd{margin:0}
+.bounce{position:relative;padding:0;overflow:hidden;color:#fff;background:linear-gradient(#0c3f8f,#2f7fd6 48%,#a9d6f7 86%,#dff1ff)}
+.bounce .in{position:relative;z-index:1;padding-block:clamp(40px,5vw,64px) 0;pointer-events:none}
+.bounce h2+p{margin-top:12px;font-size:19px;max-width:40ch}
+#stage{position:relative;height:clamp(460px,72vh,720px);margin-top:clamp(-190px,-13vw,-90px);cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;position:absolute;inset:0;outline:0}
+.deck{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--ink)}
+.bounce .deck{padding-block:0 34px;pointer-events:auto}
+.deck>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.deck button{min-height:48px;padding:6px 18px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:600 19px/1 "Barlow Condensed",sans-serif;cursor:pointer}
+.deck .btn{border:0;background:var(--yellow);font:700 21px/1.1 "Barlow Condensed",sans-serif}
+.deck .paint{display:flex;align-items:center;gap:9px;padding-inline:10px 14px}
+.paint i{width:26px;height:26px;border-radius:50%;border:1px solid rgb(0 0 0/.35)}
+.deck [aria-pressed=true]{background:var(--ink);color:#fff}
 
 .events{background:var(--red);color:#fff;overflow:hidden}
 .events .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
@@ -121,62 +151,73 @@ footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-
 footer img{width:170px}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
-@media(max-width:1000px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1400px){#prev{left:-24px}#next{right:-24px}}
+@media(max-width:1000px){#list{--show:2}nav a{padding-inline:9px;font-size:18px}}
 @media(max-width:820px){
-nav{display:none}header .btn{margin-left:auto}
-.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:44px 34px;gap:96px}
-.train{margin-inline:-6%}
+nav{display:none}header .btn{margin-left:auto}header img{height:74px}
+.hero .in{min-height:0;padding-block:min(108vw,760px) 74px}.hero .in>div{padding:0;margin-inline:auto;text-align:center}
+.pic{height:min(120vw,850px)}.pic img{object-position:82% 50%}
+.hero h1{font-size:34px;color:var(--ink);text-shadow:0 0 14px #d8b8a4,0 0 5px #d8b8a4}.go{justify-content:center;margin-top:16px}.ghost{border-color:var(--ink);background:rgb(255 246 227/.6);color:var(--ink)}
+.lamp,.glow{display:none}
+#castles{margin-top:-30px}
 .events .in,.ready .in,.book .in{grid-template-columns:minmax(0,1fr)}
-#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+}
 @media(max-width:480px){
+header .in{gap:12px}
+#stage{height:420px;margin-top:-18px}.deck>div{width:100%}.deck .paints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.deck .acts button{flex:1}.deck .acts .btn{flex:1 0 100%}
+.go .btn,.go .ghost{padding-inline:15px;font-size:19px}
 #view .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#view .row .btn{grid-column:1/-1}#view .plain{padding-inline:6px}
 .ready dl div{grid-template-columns:minmax(0,1fr)}
-#list{gap:24px 14px}#list h3{font-size:19px;margin-left:0;padding:7px 11px}#list p{padding-inline:2px}#list button{margin-left:2px}
-#list .help{padding:18px}#list .help h3{font-size:26px}
+#list{--show:1.18;--gap:16px}#list.all{--show:1}.arrow{top:calc(38vw - 27px)}#prev{left:-8px}#next{right:-8px}.arrow:disabled{visibility:hidden}
+.sign::before,.sign::after{flex:1 0 14px}
 form{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.glow::before{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header><div class="in">
-  <a href="#home" aria-label="Theo's Jump Express, home"><img src="images/logo.webp" alt="Theo's Jump Express" width="760" height="350"></a>
-  <nav aria-label="Main"><a href="#castles">Our castles</a><a href="#events">Events</a><a href="#ready">Before you book</a><a href="#book">Contact</a></nav>
-  <a class="btn" href="#book">Book now</a>
+  <a href="#home" aria-label="Theo's Jump Express, home"><img src="images/logo-deep.webp" alt="Theo's Jump Express" width="760" height="350"></a>
+  <nav aria-label="Main"><a href="#home" class="on">Home</a><a href="#castles">Our castles</a><a href="#bounce" id="nav3d">3D castle</a><a href="#events">Events</a><a href="#ready">Before you book</a><a href="#book">Contact</a></nav>
+  <a class="btn" href="#book"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 21l1.4-4.6A9 9 0 1 1 8 19.7z"/><path fill="currentColor" d="M8.6 7.2c.3-.3.8-.3 1 .1l.8 1.7c.1.3.1.6-.1.8l-.6.8c.7 1.4 1.8 2.4 3.2 3l.8-.8c.2-.2.5-.3.8-.2l1.7.8c.4.2.5.6.4 1-.3 1.2-1.3 1.9-2.5 1.7-3.4-.5-6.1-3.200-6.500-6.400-.1-1 .3-1.900 1-2.500z"/></svg>Book now</a>
 </div></header>
 
 <main>
+<div class="yard">
 <section class="hero" id="home">
-  <svg class="land" viewBox="0 0 1400 300" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#a8816f" d="M0 130 170 60 300 110 470 30 640 105 820 50 1000 115 1180 40 1400 110V300H0Z"/>
-    <path fill="#4c5a3d" d="M0 170q60-46 120-14 50-44 110-6 70-40 130 4 60-36 120 2 70-34 130 6 60-40 130-2 60-36 120 4 70-40 130-4 60-34 120 6 70-40 130-2 60-32 160-2V300H0Z"/>
-    <path fill="#dcb98c" d="M0 214h1400v86H0Z"/>
-  </svg>
-  <div class="mist"></div>
-  <div class="in">
-    <div>
-      <h1>Jumping castle hire in George</h1>
-      <p>For birthdays, school events, family gatherings and more.</p>
-      <a class="btn" href="#castles">See all our castles</a>
-    </div>
-    <div class="train">
-      <svg viewBox="0 0 900 260" aria-hidden="true">
-        <defs><filter id="b" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="4" seed="4"/><feDisplacementMap in="SourceGraphic" scale="30" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="8"/></filter></defs>
-        <g filter="url(#b)"><g fill="#7f0c13"><circle cx="812" cy="222" r="26" opacity="1.00"/><circle cx="792" cy="196" r="36" opacity="1.00"/><circle cx="758" cy="176" r="46" opacity="1.00"/><circle cx="772" cy="150" r="30" opacity="1.00"/><circle cx="712" cy="152" r="54" opacity="1.00"/><circle cx="668" cy="166" r="38" opacity="1.00"/><circle cx="660" cy="118" r="56" opacity="1.00"/><circle cx="604" cy="132" r="52" opacity="0.94"/><circle cx="560" cy="96" r="58" opacity="0.88"/><circle cx="498" cy="116" r="50" opacity="0.80"/><circle cx="450" cy="80" r="54" opacity="0.74"/><circle cx="386" cy="98" r="46" opacity="0.66"/><circle cx="336" cy="68" r="46" opacity="0.60"/><circle cx="272" cy="82" r="38" opacity="0.52"/><circle cx="220" cy="58" r="36" opacity="0.46"/><circle cx="160" cy="66" r="28" opacity="0.38"/><circle cx="112" cy="50" r="22" opacity="0.32"/></g><g fill="#c4252f"><circle cx="815" cy="216" r="19" opacity="1.00"/><circle cx="796" cy="187" r="27" opacity="1.00"/><circle cx="763" cy="165" r="34" opacity="1.00"/><circle cx="775" cy="143" r="22" opacity="1.00"/><circle cx="717" cy="139" r="40" opacity="1.00"/><circle cx="672" cy="157" r="28" opacity="1.00"/><circle cx="666" cy="105" r="41" opacity="1.00"/><circle cx="609" cy="120" r="38" opacity="0.94"/><circle cx="566" cy="82" r="43" opacity="0.88"/><circle cx="503" cy="104" r="37" opacity="0.80"/><circle cx="455" cy="67" r="40" opacity="0.74"/><circle cx="391" cy="87" r="34" opacity="0.66"/><circle cx="341" cy="57" r="34" opacity="0.60"/><circle cx="276" cy="73" r="28" opacity="0.52"/><circle cx="224" cy="49" r="27" opacity="0.46"/><circle cx="163" cy="59" r="21" opacity="0.38"/><circle cx="114" cy="45" r="16" opacity="0.32"/></g><g fill="#e8636a" opacity=".6"><circle cx="817" cy="210" r="9" opacity="1.00"/><circle cx="798" cy="179" r="13" opacity="1.00"/><circle cx="766" cy="154" r="17" opacity="1.00"/><circle cx="777" cy="136" r="11" opacity="1.00"/><circle cx="722" cy="126" r="19" opacity="1.00"/><circle cx="675" cy="148" r="14" opacity="1.00"/><circle cx="670" cy="91" r="20" opacity="1.00"/><circle cx="613" cy="107" r="19" opacity="0.94"/><circle cx="570" cy="68" r="21" opacity="0.88"/><circle cx="507" cy="92" r="18" opacity="0.80"/><circle cx="460" cy="54" r="19" opacity="0.74"/><circle cx="394" cy="76" r="17" opacity="0.66"/><circle cx="344" cy="46" r="17" opacity="0.60"/><circle cx="279" cy="64" r="14" opacity="0.52"/><circle cx="226" cy="41" r="13" opacity="0.46"/><circle cx="165" cy="53" r="10" opacity="0.38"/><circle cx="116" cy="39" r="8" opacity="0.32"/></g></g>
-      </svg>
-      <img src="images/train.webp" alt="Red and black steam train with a castle on the front" width="1567" height="784" fetchpriority="high">
-    </div>
-  </div>
+  <div class="pic"><img src="images/hero-train.webp" alt="Red and black steam train with a castle on the front, puffing red smoke" width="1672" height="941" fetchpriority="high"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <img class="lamp" src="images/lamp.webp" alt="" width="224" height="907">
+  <div class="in"><div>
+    <h1>Jumping castle hire in George</h1>
+    <div class="go"><a class="btn" href="#castles">See all our castles</a><a class="ghost" href="#bounce">Try one in 3D</a></div>
+  </div></div>
 </section>
-<div class="track" aria-hidden="true"></div>
 
 <section id="castles"><div class="in">
-  <div class="top">
-    <div><h2>Our castles</h2><p>Tap a photo to see it bigger. Pick a favourite and we'll add it to your booking request.</p></div>
-    <div class="tabs" role="group" aria-label="Filter castles"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="castle" aria-pressed="false">Castles</button><button type="button" data-k="arch" aria-pressed="false">Palms and arches</button><button type="button" data-k="slide" aria-pressed="false">With a slide</button></div>
+  <div class="sign"><h2><span>Our castles</span></h2></div>
+  <p class="lead">Tap a photo to see it bigger, or book the one you like.</p>
+  <div class="tabs" role="group" aria-label="Filter castles"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="castle" aria-pressed="false">Castles</button><button type="button" data-k="arch" aria-pressed="false">Palms and arches</button><button type="button" data-k="slide" aria-pressed="false">With a slide</button></div>
+  <div class="reel">
+    <button type="button" class="arrow" id="prev" aria-label="Previous castles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <ul id="list"></ul>
+    <button type="button" class="arrow" id="next" aria-label="More castles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <ul id="list"></ul>
+  <button type="button" class="more" id="all" aria-pressed="false">Show all at once</button>
 </div></section>
+<img class="leaf l" src="images/leaves-left.webp" alt="" width="660" height="276" loading="lazy">
+<img class="leaf r" src="images/leaves-right.webp" alt="" width="662" height="218" loading="lazy">
+</div>
+<div class="track" aria-hidden="true"></div>
+
+<section class="bounce" id="bounce" hidden>
+  <div class="in"><h2>Take a test bounce</h2><p>Drag to spin the castle. Tap it to drop in a ball.</p></div>
+  <div id="stage" role="img" aria-label="3D model of a jumping castle that you can turn and drop balls into"></div>
+  <div class="in deck">
+    <div class="paints" role="group" aria-label="Choose a castle"><button type="button" class="paint" data-look="Yellow Turret Castle" aria-pressed="true"><i style="background:conic-gradient(#ffc400 0 33%,#179a3b 0 66%,#d81f26 0)"></i>Yellow Turret</button><button type="button" class="paint" data-look="Red Turret Castle" aria-pressed="false"><i style="background:conic-gradient(#dd1c1c 0 33%,#ffc400 0 66%,#5c2391 0)"></i>Red Turret</button><button type="button" class="paint" data-look="Green Turret Castle" aria-pressed="false"><i style="background:conic-gradient(#0f8f45 0 33%,#ffc400 0 66%,#f26a12 0)"></i>Green Turret</button><button type="button" class="paint" data-look="Hot Pink Castle" aria-pressed="false"><i style="background:conic-gradient(#e0309a 0 33%,#e0309a 0 66%,#e0309a 0)"></i>Hot Pink</button></div>
+    <div class="acts"><button type="button" id="more-balls">More balls</button><button type="button" id="jump">Everybody jump</button><button type="button" class="btn" id="book3d">Book this castle</button></div>
+  </div>
+</section>
 
 <section class="events" id="events"><div class="in">
   <div><h2>Next stop, your party</h2><p>Tell us what you're celebrating and where in the George area, and we'll help you choose a castle that suits the space and the kids.</p></div>
@@ -223,7 +264,7 @@ form{grid-template-columns:minmax(0,1fr)}}
 </dialog>
 
 <footer><div class="in">
-  <img src="images/logo.webp" alt="Theo's Jump Express" width="760" height="350">
+  <img src="images/logo-deep.webp" alt="Theo's Jump Express" width="760" height="350">
   <p>Jumping castle hire, George, South Africa<br><a href="tel:+27813988608">081 398 8608</a></p>
   <a href="https://www.facebook.com/thejumpexpress/">Find us on Facebook</a>
 </div></footer>
@@ -255,18 +296,37 @@ const castles = [
 const $ = id => document.getElementById(id), form = $('f'), ids = ['name','date','castle','area','more','time','ground'];
 let shown = castles, at = 0;
 const show = k => {
-  shown = castles.filter(c => !k || c[2] === k);
+  shown = castles.filter(c => !k || c[2] === k); $('list').scrollLeft = 0;
   $('list').innerHTML = shown.map(([img,name,,text,price], i) =>
-    `<li><button type="button" class="zoom" data-i="${i}" aria-label="See a bigger photo of the ${name}"><img src="images/${img}.webp" alt="" width="900" height="900" loading="lazy"></button><h3>${name}</h3><p>${text}${price ? ` <b>${price}</b>` : ''}</p><button type="button" data-c="${name}" aria-label="Book the ${name}">Book this one</button></li>`).join('') +
-    `<li class="help${k ? '' : ' two'}"><h3>Not sure which one?</h3><p>Tell us about your party and we\'ll suggest one.</p><a class="btn" href="#book">Ask us</a></li>`;
+    `<li><button type="button" class="zoom" data-i="${i}" aria-label="See a bigger photo of the ${name}"><img src="images/${img}.webp" alt="" width="900" height="900" loading="lazy"></button><div class="plate"><h3>${name}</h3>${price ? `<span class="price">${price}</span>` : ''}</div><p>${text}</p><button type="button" class="book-it" data-c="${name}" aria-label="Book the ${name}">Book this one</button></li>`).join('') +
+    `<li class="help"><h3>Not sure which one?</h3><p>Tell us about your party and we\'ll suggest one.</p><a class="btn" href="#book">Ask us</a></li>`;
 };
-show('');
+const arrows = () => {
+  const l = $('list'), room = l.scrollWidth - l.clientWidth;
+  $('prev').hidden = $('next').hidden = room < 8;
+  $('prev').disabled = l.scrollLeft < 8; $('next').disabled = l.scrollLeft > room - 8;
+};
+const slide = d => $('list').scrollBy({left: d * Math.max($('list').children[1].offsetLeft - $('list').children[0].offsetLeft, $('list').clientWidth * .66), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+$('prev').onclick = () => slide(-1); $('next').onclick = () => slide(1);
+$('list').addEventListener('scroll', arrows, {passive: true}); addEventListener('resize', arrows);
+$('all').onclick = () => { const on = $('list').classList.toggle('all'); $('all').setAttribute('aria-pressed', on); $('all').textContent = on ? 'Back to sliding row' : 'Show all at once'; arrows(); };
+show(''); arrows();
+
+// Header: see-through over the train, darker once you scroll. The menu marks where you are.
+const bar = document.querySelector('header'), links = [...document.querySelectorAll('nav a')];
+const where = () => {
+  bar.classList.toggle('solid', scrollY > 60);
+  let now = links[0];
+  for (const a of links) { const t = $(a.hash.slice(1)); if (t && t.offsetParent && t.getBoundingClientRect().top < innerHeight * .4) now = a; }
+  links.forEach(a => a.classList.toggle('on', a === now));
+};
+addEventListener('scroll', where, {passive: true}); where();
 $('castle').insertAdjacentHTML('beforeend', castles.map(c => `<option>${c[1]}</option>`).join(''));
 
 document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  show(b.dataset.k);
+  show(b.dataset.k); arrows();
 });
 
 const save = () => { try { sessionStorage.setItem('booking', JSON.stringify(ids.map(i => $(i).value))); } catch {} };
@@ -288,6 +348,7 @@ $('list').addEventListener('click', e => {
   if (z) { look(+z.dataset.i); $('view').showModal(); }
   if (b) pick(b.dataset.c);
 });
+document.addEventListener('pickcastle', e => pick(e.detail));
 $('vprev').onclick = () => look(at - 1);
 $('vnext').onclick = () => look(at + 1);
 $('vclose').onclick = () => $('view').close();
@@ -319,6 +380,24 @@ form.addEventListener('submit', async e => {
   $('note').innerHTML = `${copied ? 'Copied.' : 'Copy the message below.'} Now <a href="${FACEBOOK}" target="_blank" rel="noopener">open our Facebook page</a> and paste it in a message to us.`;
 });
 }
+</script>
+<script type="module" src="js/hero.js"></script>
+<script type="module">
+// 3D castle: shown only if this device can draw it, loaded only when the visitor gets close
+const $ = id => document.getElementById(id), box = $('bounce'), buttons = [...document.querySelectorAll('[data-look]')];
+const link = document.querySelector('.hero .ghost'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const off = () => { box.hidden = true; link.hidden = true; link.style.display = 'none'; $('nav3d').hidden = true; $('nav3d').style.display = 'none'; };
+let name = 'Yellow Turret Castle', toy, loading;
+const load = () => loading ??= import('./js/bounce.js').then(m => { toy = m.build($('stage'), {calm}); toy.show(name); window.bounceToy = toy; }).catch(e => { console.warn('3D castle off:', e); off(); });
+if (document.createElement('canvas').getContext('webgl2')) {
+  box.hidden = false;
+  new IntersectionObserver(e => e[0].isIntersecting && load(), {rootMargin: '900px'}).observe(box);
+  new IntersectionObserver(async e => { const v = e.at(-1).isIntersecting; if (v) await load(); toy?.run(v); }, {threshold: .15}).observe($('stage'));
+  buttons.forEach(b => b.onclick = () => { name = b.dataset.look; buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); toy?.show(name); });
+  $('more-balls').onclick = () => toy?.burst(8);
+  $('jump').onclick = () => toy?.jump();
+  $('book3d').onclick = () => document.dispatchEvent(new CustomEvent('pickcastle', {detail: name}));
+} else off();
 </script>
 </body>
 </html>
