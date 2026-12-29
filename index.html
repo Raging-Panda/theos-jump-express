@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo's Jump Express</title>
+<meta name="claude:search" content="Website for Theo's Jump Express, a jumping castle hire business in George. Visitors browse ten castles, arches and slides, pick one and write a booking request. Railway theme with a red and black steam train at dusk. Also known as a bouncy castle or party hire site.">
+<meta name="description" content="Jumping castle hire in George for birthdays, school events, family gatherings and more. See all our castles and slides and send a booking request.">
+<meta name="theme-color" content="#1d2b45">
+<link rel="icon" href="images/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Bevan&display=swap">
+<style>
+:root{--night:#1d2b45;--red:#b5121b;--deep:#7f0c13;--yellow:#ffc91f;--paper:#fff6e3;--ink:#231815;--wood:#6b3a1e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:Bevan,Rockwell,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,56px)}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font:700 24px/1.15 "Barlow Condensed",Impact,sans-serif;margin:0}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.in{width:min(1240px,100% - max(10vw,32px));margin-inline:auto}
+section{padding-block:clamp(56px,7vw,96px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;border-radius:8px;background:var(--yellow);color:var(--ink);font:700 21px/1.1 "Barlow Condensed",Impact,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #b98700}
+.btn:hover{background:#ffd95c}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b98700}
+
+header{position:sticky;top:0;z-index:5;background:var(--night);color:#fff}
+header .in{display:flex;align-items:center;gap:26px;min-height:72px}
+header img{height:58px;width:auto;margin-block:7px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{display:flex;align-items:center;min-height:44px;padding-inline:12px;font:600 20px/1 "Barlow Condensed",sans-serif;text-decoration:none}
+nav a:hover{color:var(--yellow)}
+
+.hero{position:relative;padding:0;overflow:hidden;color:#fff;background:linear-gradient(#24395f 0,#4a6b97 38%,#d99a78 68%,#f6cf9b 80%)}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;min-height:min(680px,calc(100vh - 72px));padding-block:40px 60px}
+.hero p{font-size:20px;line-height:1.45;margin:18px 0 26px;max-width:32ch}
+.land{position:absolute;inset:auto 0 0;width:100%;height:42%}
+.train{position:relative;margin-right:-8%;margin-left:-14%;align-self:end}
+.train img{position:relative;width:100%}
+.train svg{position:absolute;left:-10%;bottom:86%;width:92%;overflow:visible}
+.mist{position:absolute;z-index:1;inset:auto 0 0;height:16%;background:linear-gradient(transparent,#fff6e3)}
+
+.track{height:22px;background:linear-gradient(#4b4b50 0 4px,transparent 4px 18px,#4b4b50 18px),repeating-linear-gradient(90deg,var(--wood) 0 12px,#d8b98a 12px 30px)}
+
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:30px}
+.top p{margin-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:600 19px/1 "Barlow Condensed",sans-serif;cursor:pointer}
+.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+#list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;list-style:none;margin:0;padding:0}
+#list li{display:flex;flex-direction:column}
+#list img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+#list h3{position:relative;align-self:start;margin:-22px 0 8px 12px;padding:8px 16px;border-radius:6px;background:var(--red);color:#fff}
+#list p{padding-inline:12px;font-size:16px;line-height:1.45}
+#list button{align-self:start;min-height:44px;margin:4px 0 0 12px;padding:0;border:0;background:none;color:var(--red);font:600 17px/1 Barlow,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#list .help{justify-content:center;gap:16px;padding:26px;border-radius:12px;background:var(--yellow)}
+#list .two{grid-column:span 2}
+#list .help h3{margin:0;padding:0;background:none;color:var(--ink);font-size:32px}
+#list .help p{padding:0}
+#list .help a{align-self:start;background:var(--ink);color:#fff;box-shadow:none}
+
+.events{background:var(--red);color:#fff;overflow:hidden}
+.events .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.events p{margin-top:18px;font-size:19px}
+.post{position:relative;list-style:none;margin:0;padding:22px 0 0;display:grid;gap:14px}
+.post::before{content:"";position:absolute;left:calc(50% - 11px);top:0;bottom:-200px;width:22px;border-radius:11px 11px 0 0;background:linear-gradient(90deg,#8a5230,#4c2812)}
+.post li{position:relative;width:88%;padding:15px 54px 15px 26px;background:var(--paper);color:var(--ink);font:700 clamp(24px,3vw,32px)/1.1 "Barlow Condensed",sans-serif;clip-path:polygon(0 0,calc(100% - 32px) 0,100% 50%,calc(100% - 32px) 100%,0 100%)}
+.post li:nth-child(even){margin-left:12%;padding:15px 26px 15px 54px;clip-path:polygon(32px 0,100% 0,100% 100%,32px 100%,0 50%)}
+
+.book{background:var(--night);color:#fff}
+.book .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,90px);align-items:start}
+.book ol{margin:26px 0 0;padding-left:1.3em;display:grid;gap:12px;font-size:18px}
+.book ol::marker{color:var(--yellow)}
+.tel{margin-top:28px;font-size:18px}.tel a{display:block;width:max-content;font:700 40px/1.3 "Barlow Condensed",sans-serif;color:var(--yellow)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:clamp(20px,3vw,34px);border-radius:14px;background:var(--paper);color:var(--ink)}
+label{display:grid;gap:6px;font-weight:600;align-content:start}
+.wide{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid #8b7768;border-radius:8px;background:#fff;color:var(--ink);font:500 17px/1.4 Barlow,sans-serif}
+textarea{min-height:92px;resize:vertical}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:8px;background:#fff}
+#out:empty,#note:empty{display:none}
+
+footer{background:#121b2d;color:#fff;padding-block:34px}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer img{width:170px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:1000px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){
+nav{display:none}header .btn{margin-left:auto}
+.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:44px 34px;gap:96px}
+.train{margin-inline:-6%}
+.events .in,.book .in{grid-template-columns:minmax(0,1fr)}
+#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){
+#list{gap:24px 14px}#list h3{font-size:19px;margin-left:0;padding:7px 11px}#list p{padding-inline:2px}#list button{margin-left:2px}
+#list .help{padding:18px}#list .help h3{font-size:26px}
+form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="in">
+  <a href="#home" aria-label="Theo's Jump Express, home"><img src="images/logo.webp" alt="Theo's Jump Express" width="760" height="350"></a>
+  <nav aria-label="Main"><a href="#castles">Our castles</a><a href="#events">Events</a><a href="#book">Contact</a></nav>
+  <a class="btn" href="#book">Book now</a>
+</div></header>
+
+<main>
+<section class="hero" id="home">
+  <svg class="land" viewBox="0 0 1400 300" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#a8816f" d="M0 130 170 60 300 110 470 30 640 105 820 50 1000 115 1180 40 1400 110V300H0Z"/>
+    <path fill="#4c5a3d" d="M0 170q60-46 120-14 50-44 110-6 70-40 130 4 60-36 120 2 70-34 130 6 60-40 130-2 60-36 120 4 70-40 130-4 60-34 120 6 70-40 130-2 60-32 160-2V300H0Z"/>
+    <path fill="#dcb98c" d="M0 214h1400v86H0Z"/>
+  </svg>
+  <div class="mist"></div>
+  <div class="in">
+    <div>
+      <h1>Jumping castle hire in George</h1>
+      <p>For birthdays, school events, family gatherings and more.</p>
+      <a class="btn" href="#castles">See all our castles</a>
+    </div>
+    <div class="train">
+      <svg viewBox="0 0 900 260" aria-hidden="true">
+        <defs><filter id="b" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="13"/></filter></defs>
+        <g filter="url(#b)">
+          <g fill="#7f0c13" opacity=".75"><ellipse cx="800" cy="215" rx="56" ry="46"/><ellipse cx="715" cy="165" rx="92" ry="56"/><ellipse cx="570" cy="118" rx="120" ry="56"/><ellipse cx="390" cy="85" rx="140" ry="46"/><ellipse cx="190" cy="66" rx="150" ry="32"/></g>
+          <g fill="#d3303a" opacity=".85"><ellipse cx="796" cy="192" rx="40" ry="30"/><ellipse cx="700" cy="140" rx="68" ry="34"/><ellipse cx="560" cy="96" rx="92" ry="32"/><ellipse cx="390" cy="66" rx="104" ry="24"/></g>
+        </g>
+      </svg>
+      <img src="images/train.webp" alt="Red and black steam train with a castle on the front" width="1567" height="784" fetchpriority="high">
+    </div>
+  </div>
+</section>
+<div class="track" aria-hidden="true"></div>
+
+<section id="castles"><div class="in">
+  <div class="top">
+    <div><h2>Our castles</h2><p>Pick a favourite and we'll add it to your booking request.</p></div>
+    <div class="tabs" role="group" aria-label="Filter castles"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="castle" aria-pressed="false">Castles</button><button type="button" data-k="arch" aria-pressed="false">Palms and arches</button><button type="button" data-k="slide" aria-pressed="false">With a slide</button></div>
+  </div>
+  <ul id="list"></ul>
+</div></section>
+
+<section class="events" id="events"><div class="in">
+  <div><h2>Next stop, your party</h2><p>Tell us what you're celebrating and where in the George area, and we'll help you choose a castle that suits the space and the kids.</p></div>
+  <ul class="post"><li>Birthday parties</li><li>School events</li><li>Family gatherings</li><li>Restaurants</li></ul>
+</div></section>
+
+<section class="book" id="book"><div class="in">
+  <div>
+    <h2>Book a castle</h2>
+    <ol><li>Fill in your date, area and castle.</li><li>Send us the message it writes for you on WhatsApp.</li><li>We'll reply to confirm availability and the price.</li></ol>
+    <p class="tel">Rather talk? Call or WhatsApp <a href="tel:+27813988608">081 398 8608</a></p>
+  </div>
+  <form id="f">
+    <label for="name">Your name<input id="name" autocomplete="name" required></label>
+    <label for="date">Party date<input id="date" type="date" required></label>
+    <label for="castle">Castle<select id="castle"><option value="">Help me choose</option></select></label>
+    <label for="area">Suburb or venue<input id="area" required></label>
+    <label class="wide" for="more">Anything else? (optional)<textarea id="more" placeholder="Start time, ages, grass or paving"></textarea></label>
+    <button class="btn wide" id="go">Send booking request</button>
+    <div class="wide" id="note" role="status"></div>
+    <div class="wide" id="out"></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <img src="images/logo.webp" alt="Theo's Jump Express" width="760" height="350">
+  <p>Jumping castle hire, George, South Africa<br><a href="tel:+27813988608">081 398 8608</a></p>
+  <a href="https://www.facebook.com/thejumpexpress/">Find us on Facebook</a>
+</div></footer>
+
+<script>
+{
+// SETTINGS -------------------------------------------------------------
+// WhatsApp number in international format, digits only, e.g. 27821234567.
+// If you change it, also change the number shown in the booking section and footer.
+// If it is empty, booking requests are copied and sent through Facebook.
+const WHATSAPP = '27813988608';
+const FACEBOOK = 'https://www.facebook.com/thejumpexpress/';
+
+// Castles: [image file, name, type, description, price]. Leave price '' to hide it.
+const castles = [
+  ['hot-pink-castle','Hot Pink Castle','castle','Four tall turrets, pink from top to bottom.',''],
+  ['red-arch-slide','Red Arch Slide','slide','Covered bouncer with a slide on the front.',''],
+  ['palm-slide-combo','Palm Slide Combo','slide','Palm tree bouncer with a slide off the side.',''],
+  ['yellow-turret-castle','Yellow Turret Castle','castle','Green towers, yellow turrets and a wide blue floor.',''],
+  ['golden-palms','Golden Palms','arch','Yellow palm trees with an arch to duck through.',''],
+  ['long-water-slide','Long Water Slide','slide','A long run into a pool at the end.',''],
+  ['red-turret-castle','Red Turret Castle','castle','Yellow towers with bright red turrets.',''],
+  ['blue-arch','Blue Arch','arch','A big blue and red double arch.',''],
+  ['green-turret-castle','Green Turret Castle','castle','Yellow towers with pointed green turrets.',''],
+  ['jungle-palms','Jungle Palms','arch','Green palms and a red double arch inside.','']
+];
+// ----------------------------------------------------------------------
+
+const $ = id => document.getElementById(id), form = $('f'), ids = ['name','date','castle','area','more'];
+const show = k => {
+  $('list').innerHTML = castles.filter(c => !k || c[2] === k).map(([img,name,,text,price]) =>
+    `<li><img src="images/${img}.webp" alt="${name}" width="900" height="900" loading="lazy"><h3>${name}</h3><p>${text}${price ? ` <b>${price}</b>` : ''}</p><button type="button" data-c="${name}" aria-label="Book the ${name}">Book this one</button></li>`).join('') +
+    `<li class="help${k ? '' : ' two'}"><h3>Not sure which one?</h3><p>Tell us about your party and we\'ll suggest one.</p><a class="btn" href="#book">Ask us</a></li>`;
+};
+show('');
+$('castle').insertAdjacentHTML('beforeend', castles.map(c => `<option>${c[1]}</option>`).join(''));
+
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  show(b.dataset.k);
+});
+
+const save = () => { try { sessionStorage.setItem('booking', JSON.stringify(ids.map(i => $(i).value))); } catch {} };
+try { (JSON.parse(sessionStorage.getItem('booking')) || []).forEach((v, i) => $(ids[i]).value = v); } catch {}
+form.addEventListener('input', save);
+
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('[data-c]'); if (!b) return;
+  $('castle').value = b.dataset.c; save();
+  $('book').scrollIntoView(); $('name').focus({preventScroll: true});
+});
+
+const now = new Date(), two = n => String(n).padStart(2, '0');
+$('date').min = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+$('go').textContent = WHATSAPP ? 'Send on WhatsApp' : 'Write my booking request';
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const [y, m, d] = $('date').value.split('-').map(Number);
+  const day = new Date(y, m - 1, d).toLocaleDateString('en-ZA', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const msg = `Hi Theo's Jump Express, I'd like to book a jumping castle.\nName: ${$('name').value}\nDate: ${day}\nCastle: ${$('castle').value || 'Please help me choose'}\nWhere: ${$('area').value}` + ($('more').value ? `\nNotes: ${$('more').value}` : '');
+  if (WHATSAPP) {
+    const a = document.createElement('a');
+    a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open WhatsApp';
+    $('note').replaceChildren('Your message is ready. Press send in WhatsApp to finish. Nothing opened? ', a);
+    a.click(); return;
+  }
+  $('out').textContent = msg;
+  let copied = true; try { await navigator.clipboard.writeText(msg); } catch { copied = false; }
+  $('note').innerHTML = `${copied ? 'Copied.' : 'Copy the message below.'} Now <a href="${FACEBOOK}" target="_blank" rel="noopener">open our Facebook page</a> and paste it in a message to us.`;
+});
+}
+</script>
+</body>
+</html>
