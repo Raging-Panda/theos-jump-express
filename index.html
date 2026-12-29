@@ -6,6 +6,17 @@
 <title>Theo's Jump Express</title>
 <meta name="claude:search" content="Website for Theo's Jump Express, a jumping castle hire business in George. Visitors browse ten castles, arches and slides, pick one and write a booking request. Railway theme with a red and black steam train at dusk. Also known as a bouncy castle or party hire site.">
 <meta name="description" content="Jumping castle hire in George for birthdays, school events, family gatherings and more. See all our castles and slides and send a booking request.">
+<link rel="canonical" href="https://theosjumpingcastle.co.za/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:url" content="https://theosjumpingcastle.co.za/">
+<meta property="og:title" content="Theo's Jump Express: jumping castle hire in George">
+<meta property="og:description" content="See all our castles and slides, then book on WhatsApp.">
+<meta property="og:image" content="https://theosjumpingcastle.co.za/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Theo's Jump Express","description":"Jumping castle hire in George, South Africa","url":"https://theosjumpingcastle.co.za/","image":"https://theosjumpingcastle.co.za/images/share.jpg","telephone":"+27813988608","areaServed":"George, Western Cape, South Africa","sameAs":["https://www.facebook.com/thejumpexpress/"]}</script>
 <meta name="theme-color" content="#1d2b45">
 <link rel="icon" href="images/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +39,7 @@ a{color:inherit}
 section{padding-block:clamp(56px,7vw,96px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;border-radius:8px;background:var(--yellow);color:var(--ink);font:700 21px/1.1 "Barlow Condensed",Impact,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #b98700}
 .btn:hover{background:#ffd95c}
+.btn[hidden]{display:none}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b98700}
 
 header{position:sticky;top:0;z-index:5;background:var(--night);color:#fff}
@@ -56,6 +68,7 @@ nav a:hover{color:var(--yellow)}
 #list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;list-style:none;margin:0;padding:0}
 #list li{display:flex;flex-direction:column}
 #list img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+#list .zoom{display:block;width:100%;min-height:0;margin:0;border-radius:12px;overflow:hidden;cursor:zoom-in}
 #list h3{position:relative;align-self:start;margin:-22px 0 8px 12px;padding:8px 16px;border-radius:6px;background:var(--red);color:#fff}
 #list p{padding-inline:12px;font-size:16px;line-height:1.45}
 #list button{align-self:start;min-height:44px;margin:4px 0 0 12px;padding:0;border:0;background:none;color:var(--red);font:600 17px/1 Barlow,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -64,6 +77,23 @@ nav a:hover{color:var(--yellow)}
 #list .help h3{margin:0;padding:0;background:none;color:var(--ink);font-size:32px}
 #list .help p{padding:0}
 #list .help a{align-self:start;background:var(--ink);color:#fff;box-shadow:none}
+
+#view{width:min(760px,100% - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:14px;background:var(--paper);color:var(--ink);overflow:auto}
+#view::backdrop{background:rgb(18 27 45/.88)}
+#view img{width:100%;height:auto;aspect-ratio:1;max-height:66dvh;object-fit:contain;background:var(--night)}
+#view .cap{padding:18px 20px 20px;display:grid;gap:14px}
+#view h3{font-size:30px}
+#view .row{display:flex;flex-wrap:wrap;gap:10px}
+#view .plain{min-height:48px;padding:6px 18px;border:2px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:600 19px/1 "Barlow Condensed",sans-serif;cursor:pointer}
+#view .plain:last-child{margin-left:auto}
+
+.ready .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,6vw,90px)}
+.ready h2+p{margin-top:14px}
+.ready dl{margin:0}
+.ready dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding-block:16px;border-top:2px solid #e3cfa6}
+.ready dl div:last-child{border-bottom:2px solid #e3cfa6}
+.ready dt{font:700 24px/1.2 "Barlow Condensed",sans-serif;color:var(--red)}
+.ready dd{margin:0}
 
 .events{background:var(--red);color:#fff;overflow:hidden}
 .events .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
@@ -77,7 +107,7 @@ nav a:hover{color:var(--yellow)}
 .book .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,90px);align-items:start}
 .book ol{margin:26px 0 0;padding-left:1.3em;display:grid;gap:12px;font-size:18px}
 .book ol::marker{color:var(--yellow)}
-.tel{margin-top:28px;font-size:18px}.tel a{display:block;width:max-content;font:700 40px/1.3 "Barlow Condensed",sans-serif;color:var(--yellow)}
+.tel{margin:28px 0 14px;font-size:18px}.tel a{display:block;width:max-content;font:700 40px/1.3 "Barlow Condensed",sans-serif;color:var(--yellow)}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:clamp(20px,3vw,34px);border-radius:14px;background:var(--paper);color:var(--ink)}
 label{display:grid;gap:6px;font-weight:600;align-content:start}
 .wide{grid-column:1/-1}
@@ -96,9 +126,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 nav{display:none}header .btn{margin-left:auto}
 .hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:44px 34px;gap:96px}
 .train{margin-inline:-6%}
-.events .in,.book .in{grid-template-columns:minmax(0,1fr)}
+.events .in,.ready .in,.book .in{grid-template-columns:minmax(0,1fr)}
 #list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){
+#view .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#view .row .btn{grid-column:1/-1}#view .plain{padding-inline:6px}
+.ready dl div{grid-template-columns:minmax(0,1fr)}
 #list{gap:24px 14px}#list h3{font-size:19px;margin-left:0;padding:7px 11px}#list p{padding-inline:2px}#list button{margin-left:2px}
 #list .help{padding:18px}#list .help h3{font-size:26px}
 form{grid-template-columns:minmax(0,1fr)}}
@@ -109,7 +141,7 @@ form{grid-template-columns:minmax(0,1fr)}}
 
 <header><div class="in">
   <a href="#home" aria-label="Theo's Jump Express, home"><img src="images/logo.webp" alt="Theo's Jump Express" width="760" height="350"></a>
-  <nav aria-label="Main"><a href="#castles">Our castles</a><a href="#events">Events</a><a href="#book">Contact</a></nav>
+  <nav aria-label="Main"><a href="#castles">Our castles</a><a href="#events">Events</a><a href="#ready">Before you book</a><a href="#book">Contact</a></nav>
   <a class="btn" href="#book">Book now</a>
 </div></header>
 
@@ -129,11 +161,8 @@ form{grid-template-columns:minmax(0,1fr)}}
     </div>
     <div class="train">
       <svg viewBox="0 0 900 260" aria-hidden="true">
-        <defs><filter id="b" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="13"/></filter></defs>
-        <g filter="url(#b)">
-          <g fill="#7f0c13" opacity=".75"><ellipse cx="800" cy="215" rx="56" ry="46"/><ellipse cx="715" cy="165" rx="92" ry="56"/><ellipse cx="570" cy="118" rx="120" ry="56"/><ellipse cx="390" cy="85" rx="140" ry="46"/><ellipse cx="190" cy="66" rx="150" ry="32"/></g>
-          <g fill="#d3303a" opacity=".85"><ellipse cx="796" cy="192" rx="40" ry="30"/><ellipse cx="700" cy="140" rx="68" ry="34"/><ellipse cx="560" cy="96" rx="92" ry="32"/><ellipse cx="390" cy="66" rx="104" ry="24"/></g>
-        </g>
+        <defs><filter id="b" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="4" seed="4"/><feDisplacementMap in="SourceGraphic" scale="30" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="8"/></filter></defs>
+        <g filter="url(#b)"><g fill="#7f0c13"><circle cx="812" cy="222" r="26" opacity="1.00"/><circle cx="792" cy="196" r="36" opacity="1.00"/><circle cx="758" cy="176" r="46" opacity="1.00"/><circle cx="772" cy="150" r="30" opacity="1.00"/><circle cx="712" cy="152" r="54" opacity="1.00"/><circle cx="668" cy="166" r="38" opacity="1.00"/><circle cx="660" cy="118" r="56" opacity="1.00"/><circle cx="604" cy="132" r="52" opacity="0.94"/><circle cx="560" cy="96" r="58" opacity="0.88"/><circle cx="498" cy="116" r="50" opacity="0.80"/><circle cx="450" cy="80" r="54" opacity="0.74"/><circle cx="386" cy="98" r="46" opacity="0.66"/><circle cx="336" cy="68" r="46" opacity="0.60"/><circle cx="272" cy="82" r="38" opacity="0.52"/><circle cx="220" cy="58" r="36" opacity="0.46"/><circle cx="160" cy="66" r="28" opacity="0.38"/><circle cx="112" cy="50" r="22" opacity="0.32"/></g><g fill="#c4252f"><circle cx="815" cy="216" r="19" opacity="1.00"/><circle cx="796" cy="187" r="27" opacity="1.00"/><circle cx="763" cy="165" r="34" opacity="1.00"/><circle cx="775" cy="143" r="22" opacity="1.00"/><circle cx="717" cy="139" r="40" opacity="1.00"/><circle cx="672" cy="157" r="28" opacity="1.00"/><circle cx="666" cy="105" r="41" opacity="1.00"/><circle cx="609" cy="120" r="38" opacity="0.94"/><circle cx="566" cy="82" r="43" opacity="0.88"/><circle cx="503" cy="104" r="37" opacity="0.80"/><circle cx="455" cy="67" r="40" opacity="0.74"/><circle cx="391" cy="87" r="34" opacity="0.66"/><circle cx="341" cy="57" r="34" opacity="0.60"/><circle cx="276" cy="73" r="28" opacity="0.52"/><circle cx="224" cy="49" r="27" opacity="0.46"/><circle cx="163" cy="59" r="21" opacity="0.38"/><circle cx="114" cy="45" r="16" opacity="0.32"/></g><g fill="#e8636a" opacity=".6"><circle cx="817" cy="210" r="9" opacity="1.00"/><circle cx="798" cy="179" r="13" opacity="1.00"/><circle cx="766" cy="154" r="17" opacity="1.00"/><circle cx="777" cy="136" r="11" opacity="1.00"/><circle cx="722" cy="126" r="19" opacity="1.00"/><circle cx="675" cy="148" r="14" opacity="1.00"/><circle cx="670" cy="91" r="20" opacity="1.00"/><circle cx="613" cy="107" r="19" opacity="0.94"/><circle cx="570" cy="68" r="21" opacity="0.88"/><circle cx="507" cy="92" r="18" opacity="0.80"/><circle cx="460" cy="54" r="19" opacity="0.74"/><circle cx="394" cy="76" r="17" opacity="0.66"/><circle cx="344" cy="46" r="17" opacity="0.60"/><circle cx="279" cy="64" r="14" opacity="0.52"/><circle cx="226" cy="41" r="13" opacity="0.46"/><circle cx="165" cy="53" r="10" opacity="0.38"/><circle cx="116" cy="39" r="8" opacity="0.32"/></g></g>
       </svg>
       <img src="images/train.webp" alt="Red and black steam train with a castle on the front" width="1567" height="784" fetchpriority="high">
     </div>
@@ -143,7 +172,7 @@ form{grid-template-columns:minmax(0,1fr)}}
 
 <section id="castles"><div class="in">
   <div class="top">
-    <div><h2>Our castles</h2><p>Pick a favourite and we'll add it to your booking request.</p></div>
+    <div><h2>Our castles</h2><p>Tap a photo to see it bigger. Pick a favourite and we'll add it to your booking request.</p></div>
     <div class="tabs" role="group" aria-label="Filter castles"><button type="button" data-k="" aria-pressed="true">All</button><button type="button" data-k="castle" aria-pressed="false">Castles</button><button type="button" data-k="arch" aria-pressed="false">Palms and arches</button><button type="button" data-k="slide" aria-pressed="false">With a slide</button></div>
   </div>
   <ul id="list"></ul>
@@ -154,24 +183,44 @@ form{grid-template-columns:minmax(0,1fr)}}
   <ul class="post"><li>Birthday parties</li><li>School events</li><li>Family gatherings</li><li>Restaurants</li></ul>
 </div></section>
 
+<section class="ready" id="ready"><div class="in">
+  <div><h2>Before you book</h2><p>Five quick things to check at home or at the venue. Not sure about one? Ask us.</p></div>
+  <dl>
+    <div><dt>Space</dt><dd>Pace out the length and width of a flat, open spot, away from walls, branches and wires. We'll tell you which castles fit.</dd></div>
+    <div><dt>Power</dt><dd>You need a working plug nearby. The blower has to run the whole time to keep the castle up.</dd></div>
+    <div><dt>Way in</dt><dd>A rolled-up castle is big and heavy, so tell us about narrow gates, steps or a long walk.</dd></div>
+    <div><dt>Water</dt><dd>Only if you want a slide with a pool: check there's a tap within reach of a hosepipe.</dd></div>
+    <div><dt>Weather</dt><dd>Castles can't be used in strong wind. Ask us what happens if the day turns bad.</dd></div>
+  </dl>
+</div></section>
+
 <section class="book" id="book"><div class="in">
   <div>
     <h2>Book a castle</h2>
     <ol><li>Fill in your date, area and castle.</li><li>Send us the message it writes for you on WhatsApp.</li><li>We'll reply to confirm availability and the price.</li></ol>
-    <p class="tel">Rather talk? Call or WhatsApp <a href="tel:+27813988608">081 398 8608</a></p>
+    <p class="tel">Rather talk? Call us <a href="tel:+27813988608">081 398 8608</a></p>
+    <a class="btn" id="chat" target="_blank" rel="noopener" href="https://wa.me/27813988608">Chat on WhatsApp</a>
   </div>
   <form id="f">
     <label for="name">Your name<input id="name" autocomplete="name" required></label>
     <label for="date">Party date<input id="date" type="date" required></label>
     <label for="castle">Castle<select id="castle"><option value="">Help me choose</option></select></label>
     <label for="area">Suburb or venue<input id="area" required></label>
-    <label class="wide" for="more">Anything else? (optional)<textarea id="more" placeholder="Start time, ages, grass or paving"></textarea></label>
+    <label for="time">Start time (optional)<input id="time" type="time"></label>
+    <label for="ground">Set up on<select id="ground"><option value="">Not sure yet</option><option>Grass</option><option>Paving or concrete</option><option>Indoors</option></select></label>
+    <label class="wide" for="more">Anything else? (optional)<textarea id="more" placeholder="Number of kids, their ages, size of your space"></textarea></label>
     <button class="btn wide" id="go">Send booking request</button>
     <div class="wide" id="note" role="status"></div>
     <div class="wide" id="out"></div>
   </form>
 </div></section>
 </main>
+
+<dialog id="view" aria-labelledby="vname">
+  <img id="vimg" alt="" width="900" height="900">
+  <div class="cap"><div><h3 id="vname"></h3><p id="vtext"></p></div>
+  <div class="row"><button type="button" class="btn" id="vbook">Book this one</button><button type="button" class="plain" id="vprev">Previous</button><button type="button" class="plain" id="vnext">Next</button><button type="button" class="plain" id="vclose">Close</button></div></div>
+</dialog>
 
 <footer><div class="in">
   <img src="images/logo.webp" alt="Theo's Jump Express" width="760" height="350">
@@ -203,10 +252,12 @@ const castles = [
 ];
 // ----------------------------------------------------------------------
 
-const $ = id => document.getElementById(id), form = $('f'), ids = ['name','date','castle','area','more'];
+const $ = id => document.getElementById(id), form = $('f'), ids = ['name','date','castle','area','more','time','ground'];
+let shown = castles, at = 0;
 const show = k => {
-  $('list').innerHTML = castles.filter(c => !k || c[2] === k).map(([img,name,,text,price]) =>
-    `<li><img src="images/${img}.webp" alt="${name}" width="900" height="900" loading="lazy"><h3>${name}</h3><p>${text}${price ? ` <b>${price}</b>` : ''}</p><button type="button" data-c="${name}" aria-label="Book the ${name}">Book this one</button></li>`).join('') +
+  shown = castles.filter(c => !k || c[2] === k);
+  $('list').innerHTML = shown.map(([img,name,,text,price], i) =>
+    `<li><button type="button" class="zoom" data-i="${i}" aria-label="See a bigger photo of the ${name}"><img src="images/${img}.webp" alt="" width="900" height="900" loading="lazy"></button><h3>${name}</h3><p>${text}${price ? ` <b>${price}</b>` : ''}</p><button type="button" data-c="${name}" aria-label="Book the ${name}">Book this one</button></li>`).join('') +
     `<li class="help${k ? '' : ' two'}"><h3>Not sure which one?</h3><p>Tell us about your party and we\'ll suggest one.</p><a class="btn" href="#book">Ask us</a></li>`;
 };
 show('');
@@ -222,21 +273,41 @@ const save = () => { try { sessionStorage.setItem('booking', JSON.stringify(ids.
 try { (JSON.parse(sessionStorage.getItem('booking')) || []).forEach((v, i) => $(ids[i]).value = v); } catch {}
 form.addEventListener('input', save);
 
-$('list').addEventListener('click', e => {
-  const b = e.target.closest('[data-c]'); if (!b) return;
-  $('castle').value = b.dataset.c; save();
+const pick = name => {
+  $('castle').value = name; save();
   $('book').scrollIntoView(); $('name').focus({preventScroll: true});
+};
+const look = i => {
+  at = (i + shown.length) % shown.length;
+  const [img, name,, text, price] = shown[at];
+  $('vimg').src = `images/${img}.webp`; $('vimg').alt = name;
+  $('vname').textContent = name; $('vtext').textContent = text + (price ? ` ${price}` : '');
+};
+$('list').addEventListener('click', e => {
+  const z = e.target.closest('.zoom'), b = e.target.closest('[data-c]');
+  if (z) { look(+z.dataset.i); $('view').showModal(); }
+  if (b) pick(b.dataset.c);
+});
+$('vprev').onclick = () => look(at - 1);
+$('vnext').onclick = () => look(at + 1);
+$('vclose').onclick = () => $('view').close();
+$('vbook').onclick = () => { $('view').close(); pick(shown[at][1]); };
+$('view').addEventListener('click', e => { if (e.target === $('view')) $('view').close(); });
+$('view').addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') look(at - 1);
+  if (e.key === 'ArrowRight') look(at + 1);
 });
 
 const now = new Date(), two = n => String(n).padStart(2, '0');
 $('date').min = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+$('chat').hidden = !WHATSAPP; $('chat').href = `https://wa.me/${WHATSAPP}`;
 $('go').textContent = WHATSAPP ? 'Send on WhatsApp' : 'Write my booking request';
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const [y, m, d] = $('date').value.split('-').map(Number);
   const day = new Date(y, m - 1, d).toLocaleDateString('en-ZA', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
-  const msg = `Hi Theo's Jump Express, I'd like to book a jumping castle.\nName: ${$('name').value}\nDate: ${day}\nCastle: ${$('castle').value || 'Please help me choose'}\nWhere: ${$('area').value}` + ($('more').value ? `\nNotes: ${$('more').value}` : '');
+  const msg = `Hi Theo's Jump Express, I'd like to book a jumping castle.\nName: ${$('name').value}\nDate: ${day}${$('time').value ? `, from ${$('time').value}` : ''}\nCastle: ${$('castle').value || 'Please help me choose'}\nWhere: ${$('area').value}${$('ground').value ? ` (${$('ground').value.toLowerCase()})` : ''}` + ($('more').value ? `\nNotes: ${$('more').value}` : '');
   if (WHATSAPP) {
     const a = document.createElement('a');
     a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open WhatsApp';
